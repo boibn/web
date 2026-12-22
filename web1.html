@@ -1,85 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>lucide</title>
-  <!-- Load Tailwind CSS -->
+  <title>Lucide New Tab Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Base Reset & Typography */
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
     }
-
     html, body {
       margin: 0;
       padding: 0;
       height: 100%;
       width: 100%;
+      overflow: hidden;
       background-color: #000000;
       color: #ffffff;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      overflow: hidden;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
     }
 
-    /* Expandable Sidebar Container */
-    #sidebar-rail {
-      width: 56px;
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-      background-color: #000000;
-      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #sidebar-rail.expanded {
-      width: 256px;
-    }
-
-    /* Collapsed & Expanded View Crossfade */
-    .sidebar-view {
-      position: absolute;
-      inset: 0;
-      transition: opacity 0.22s ease, visibility 0.22s ease;
-    }
-
-    #sidebar-collapsed-view {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    #sidebar-rail.expanded #sidebar-collapsed-view {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    #sidebar-expanded-view {
-      width: 256px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    #sidebar-rail.expanded #sidebar-expanded-view {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transition-delay: 0.06s;
-    }
-
-    /* Collapsed Sidebar Icon Buttons */
+    /* Sidebar buttons */
     .sidebar-btn {
       width: 38px;
       height: 38px;
@@ -92,15 +37,16 @@
       border: 1px solid transparent;
       cursor: pointer;
       flex-shrink: 0;
-      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.25s ease;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.25s ease, transform 0.15s ease;
     }
-
     .sidebar-btn:hover {
       color: #ffffff;
       background-color: rgba(255, 255, 255, 0.06);
       box-shadow: 0 0 14px rgba(255, 255, 255, 0.1);
     }
-
+    .sidebar-btn:active {
+      transform: scale(0.94);
+    }
     .sidebar-btn.active {
       color: #ffffff;
       background-color: #1c1c1e;
@@ -108,7 +54,48 @@
       box-shadow: 0 0 16px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
-    /* Expanded Sidebar Nav Row */
+    /* Expandable Sidebar Container */
+    #sidebar-rail {
+      width: 56px;
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+    #sidebar-rail.expanded {
+      width: 256px;
+    }
+
+    /* Collapsed & Expanded View Crossfade */
+    .sidebar-view {
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    #sidebar-collapsed-view {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #sidebar-rail.expanded #sidebar-collapsed-view {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #sidebar-expanded-view {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      width: 256px;
+    }
+    #sidebar-rail.expanded #sidebar-expanded-view {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition-delay: 0.06s;
+    }
+
+    /* Expanded sidebar nav row */
     .sidebar-nav-item {
       width: 100%;
       display: flex;
@@ -123,15 +110,16 @@
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
-      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.25s ease;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.25s ease, transform 0.15s ease;
     }
-
     .sidebar-nav-item:hover {
       color: #ffffff;
       background-color: rgba(255, 255, 255, 0.06);
       box-shadow: 0 0 14px rgba(255, 255, 255, 0.08);
     }
-
+    .sidebar-nav-item:active {
+      transform: scale(0.98);
+    }
     .sidebar-nav-item.active {
       color: #ffffff;
       background-color: #1c1c1e;
@@ -139,7 +127,7 @@
       box-shadow: 0 0 16px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
-    /* Small Icon Button (Expanded Header & Footer) */
+    /* Small icon button in expanded sidebar */
     .sidebar-icon-sm {
       width: 30px;
       height: 30px;
@@ -154,981 +142,806 @@
       flex-shrink: 0;
       transition: color 0.18s ease, background-color 0.18s ease;
     }
-
     .sidebar-icon-sm:hover {
       color: #ffffff;
       background-color: rgba(255, 255, 255, 0.07);
     }
 
-    /* Main Panel & Permanent Ambient White Volumetric Bloom */
-    .main-panel {
-      position: relative;
-      overflow: hidden;
-      background-color: #0a0a0a;
-    }
-
-    #rtx-bloom-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .rtx-orb {
+    /* Christmas Ambient Volumetric Bloom Orbs */
+    .bloom-orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(95px);
-      will-change: transform, opacity;
+      filter: blur(110px);
+      opacity: 0.28;
       pointer-events: none;
+      animation: drift 22s ease-in-out infinite alternate;
     }
-
-    .rtx-orb-1 {
-      width: 480px;
-      height: 480px;
-      top: 8%;
-      left: 18%;
-      opacity: 0.16;
-      background: radial-gradient(circle, rgba(239, 68, 68, 0.85) 0%, rgba(255, 255, 255, 0.16) 55%, transparent 100%);
-      animation: orbDrift1 17s ease-in-out infinite alternate;
-    }
-
-    .rtx-orb-2 {
-      width: 420px;
-      height: 420px;
-      top: 22%;
-      right: 16%;
-      opacity: 0.15;
-      background: radial-gradient(circle, rgba(34, 197, 94, 0.82) 0%, rgba(255, 255, 255, 0.14) 58%, transparent 100%);
-      animation: orbDrift2 21s ease-in-out infinite alternate;
-    }
-
-    .rtx-orb-3 {
-      width: 390px;
-      height: 390px;
-      bottom: 6%;
-      left: 38%;
-      opacity: 0.14;
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.75) 0%, rgba(255, 255, 255, 0.18) 55%, transparent 100%);
-      animation: orbDrift3 24s ease-in-out infinite alternate;
-    }
-
-    .rtx-orb-4 {
-      width: 360px;
-      height: 360px;
-      top: 52%;
-      right: 30%;
-      opacity: 0.1;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(186, 230, 253, 0.16) 58%, transparent 100%);
-      animation: orbDrift4 26s ease-in-out infinite alternate;
-    }
-
-    @keyframes orbDrift1 {
+    @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(44px, 32px) scale(1.08); }
+      50% { transform: translate(35px, -25px) scale(1.08); }
+      100% { transform: translate(-25px, 20px) scale(0.96); }
     }
 
-    @keyframes orbDrift2 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-38px, 36px) scale(1.06); }
-    }
-
-    @keyframes orbDrift3 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-28px, -30px) scale(1.1); }
-    }
-
-    @keyframes orbDrift4 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(32px, -26px) scale(1.09); }
-    }
-
-    .rtx-orb-2 {
-      width: 420px;
-      height: 420px;
-      top: 22%;
-      right: 16%;
-      opacity: 0.11;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(244, 244, 245, 0.15) 58%, transparent 100%);
-      animation: orbDrift2 21s ease-in-out infinite alternate;
-    }
-
-    .rtx-orb-3 {
-      width: 390px;
-      height: 390px;
-      bottom: 6%;
-      left: 38%;
-      opacity: 0.09;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(228, 228, 231, 0.14) 55%, transparent 100%);
-      animation: orbDrift3 24s ease-in-out infinite alternate;
-    }
-
-    @keyframes orbDrift1 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(44px, 32px) scale(1.08); }
-    }
-
-    @keyframes orbDrift2 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-38px, 36px) scale(1.06); }
-    }
-
-    @keyframes orbDrift3 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-28px, -30px) scale(1.1); }
-    }
-
-    /* Floating Ambient Audio Toggle Pill */
-    #audio-toggle-btn {
-      background: rgba(20, 20, 22, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease, color 0.2s ease, transform 0.18s ease;
-    }
-
-    #audio-toggle-btn:hover {
-      background: rgba(28, 28, 32, 0.85);
-      border-color: rgba(255, 255, 255, 0.2);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 16px rgba(255, 255, 255, 0.09);
-      transform: translateY(-1px);
-    }
-    /* Games Page Filter Pills & Empty Cards */
-    .filter-pill {
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: #a1a1aa;
-      background: transparent;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .filter-pill:hover {
-      color: #ffffff;
-      background-color: rgba(255, 255, 255, 0.06);
-    }
-
-    .filter-pill.active {
-      color: #09090b;
-      background-color: #f4f4f5;
-      font-weight: 600;
-    }
-
+    /* Empty Game Card (Large Rectangle) */
     .empty-game-card {
       aspect-ratio: 16 / 10;
-      min-height: 120px;
       border-radius: 18px;
-      background: rgba(28, 28, 30, 0.72);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.25s ease;
-    }
-
-    .empty-game-card:hover {
-      transform: translateY(-2px);
-      background: rgba(36, 36, 40, 0.85);
-      border-color: rgba(255, 255, 255, 0.16);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 255, 255, 0.05);
-    }
-
-    .game-card-button {
-      width: 100%;
-      text-align: left;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      padding: 0;
-    }
-
-    .game-card-thumb {
-      aspect-ratio: 16 / 10;
-      min-height: 120px;
-      border-radius: 18px;
       overflow: hidden;
-      background: rgba(28, 28, 30, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.25s ease;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease, background-color 0.22s ease;
+      animation: cardFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-
-    .game-card-button:hover .game-card-thumb {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.26);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 255, 255, 0.09);
+    .empty-game-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.055);
+      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 255, 255, 0.06);
     }
-
-    /* Smooth Micro-Animations */
-    @keyframes cardEntrance {
-      0% {
+    @keyframes cardFadeIn {
+      from {
         opacity: 0;
-        transform: translateY(14px) scale(0.97);
+        transform: translateY(12px) scale(0.97);
       }
-      100% {
+      to {
         opacity: 1;
         transform: translateY(0) scale(1);
       }
     }
 
-    @keyframes pageReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes audioPulse {
-      0%, 100% {
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 rgba(255, 255, 255, 0);
-      }
-      50% {
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 255, 255, 0.16);
-      }
-    }
-
-    @keyframes dotBlink {
-      0%, 100% {
-        opacity: 0.45;
-        transform: scale(0.9);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.15);
-      }
-    }
-
-    #games-page:not(.hidden) {
-      animation: pageReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .game-card-item {
-      animation: cardEntrance 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .sidebar-btn:active,
-    .sidebar-nav-item:active,
-    .filter-pill:active,
-    #audio-toggle-btn:active {
-      transform: scale(0.95);
-    }
-
-    #audio-toggle-btn.playing {
-      border-color: rgba(255, 255, 255, 0.24);
-      color: #ffffff;
-      animation: audioPulse 3.2s ease-in-out infinite;
-    }
-
-    #audio-status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background-color: #71717a;
-      transition: background-color 0.2s ease;
-    }
-
-    #audio-toggle-btn.playing #audio-status-dot {
-      background-color: #ffffff;
-      animation: dotBlink 1.8s ease-in-out infinite;
-    }
-
-    #clock-pill {
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-
-    #clock-pill:hover {
-      transform: translateY(-1px);
-      border-color: rgba(255, 255, 255, 0.16);
-    }
-
-    /* Toast Notification */
+    /* Toast notification */
     #toast {
       transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    /* Fullscreen Minecraft Sidebar Hover Reveal */
+    body.minecraft-fullscreen #sidebar-rail {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      bottom: 8px;
+      z-index: 65;
+      transform: translateX(calc(-100% - 16px));
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    body.minecraft-fullscreen.sidebar-peek #sidebar-rail {
+      transform: translateX(0);
+    }
+    body.minecraft-fullscreen #minecraft-runner {
+      inset: 0 !important;
+      left: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+
+    /* Minecraft Launch Hint Overlay */
+    #minecraft-hint-overlay {
+      transition: opacity 0.45s ease;
+    }
+
+    /* Initial Blob Launch Gate */
+    #blob-launch-gate {
+      transition: opacity 0.35s ease;
+    }
+
+    /* Smooth Startup Animation for Every Page */
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .page-animate {
+      animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
   </style>
 </head>
-<body class="bg-black text-white select-none">
-  <div class="flex h-screen w-screen overflow-hidden bg-black">
-    <!-- Left Expandable / Collapsible Sidebar -->
-    <aside id="sidebar-rail" aria-label="Sidebar navigation">
-      <!-- COLLAPSED VIEW (56px Slim Icon Rail) -->
-      <div
-        id="sidebar-collapsed-view"
-        class="sidebar-view flex flex-col items-center py-2.5 gap-2"
+<body class="bg-black text-white flex h-screen w-screen overflow-hidden p-2 gap-2">
+
+  <!-- Initial Blob URL Launch Gate -->
+  <div
+    id="blob-launch-gate"
+    class="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center cursor-pointer select-none"
+  >
+    <p class="text-[13px] font-medium text-white/75 tracking-wide animate-pulse">
+      click anywhere to continue
+    </p>
+  </div>
+
+  <!-- Left Edge Hover Zone (Active in Fullscreen Minecraft Mode) -->
+  <div
+    id="sidebar-hover-zone"
+    class="hidden fixed inset-y-0 left-0 w-4 z-[64]"
+  ></div>
+
+  <!-- Left Expandable Sidebar Rail -->
+  <aside id="sidebar-rail" class="h-full bg-black rounded-2xl shrink-0">
+    <!-- Collapsed Icon Rail (56px) -->
+    <div id="sidebar-collapsed-view" class="sidebar-view flex flex-col items-center py-3 px-2 gap-2">
+      <button
+        id="btn-sidebar-expand"
+        type="button"
+        class="sidebar-btn"
+        title="Expand sidebar"
+        aria-label="Expand sidebar"
       >
-        <!-- Expand Sidebar Toggle -->
-        <button
-          id="btn-sidebar-expand"
-          type="button"
-          class="sidebar-btn"
-          title="Expand sidebar"
-          aria-label="Expand sidebar"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+        </svg>
+      </button>
+
+      <button
+        id="btn-search"
+        type="button"
+        class="sidebar-btn"
+        title="Search"
+        aria-label="Search"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+
+      <button
+        id="btn-plus"
+        type="button"
+        class="sidebar-btn"
+        title="New tab"
+        aria-label="New tab"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+
+      <button
+        id="btn-home"
+        type="button"
+        class="sidebar-btn active"
+        title="Home"
+        aria-label="Home"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </button>
+
+      <button
+        id="btn-games"
+        type="button"
+        class="sidebar-btn"
+        title="Games"
+        aria-label="Games"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="6" width="20" height="12" rx="5"></rect>
+          <line x1="6" y1="12" x2="10" y2="12"></line>
+          <line x1="8" y1="10" x2="8" y2="14"></line>
+          <circle cx="15.5" cy="11" r="1" fill="currentColor"></circle>
+          <circle cx="17.5" cy="13" r="1" fill="currentColor"></circle>
+        </svg>
+      </button>
+
+      <button
+        id="btn-settings-collapsed"
+        type="button"
+        class="sidebar-btn mt-auto"
+        title="Settings"
+        aria-label="Settings"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Expanded Sidebar View (256px) -->
+    <div id="sidebar-expanded-view" class="sidebar-view flex flex-col p-3 gap-3 h-full">
+      <!-- Top Controls -->
+      <div class="flex items-center justify-between px-1 shrink-0">
+        <div class="flex items-center gap-1">
+          <button id="btn-back" type="button" class="sidebar-icon-sm" title="Back" aria-label="Back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <button id="btn-forward" type="button" class="sidebar-icon-sm" title="Forward" aria-label="Forward">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+        <button id="btn-sidebar-collapse" type="button" class="sidebar-icon-sm" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
             <line x1="9" y1="3" x2="9" y2="21"></line>
           </svg>
         </button>
+      </div>
 
-        <!-- Search Icon -->
-        <button
-          id="btn-search"
-          type="button"
-          class="sidebar-btn"
-          title="Search"
-          aria-label="Search"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      <!-- Search Input -->
+      <div class="relative shrink-0">
+        <svg class="w-4 h-4 text-[#71717a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="sidebar-search-input"
+          type="text"
+          placeholder="Search or enter address"
+          class="w-full h-10 pl-9 pr-3 rounded-xl bg-[#141416] border border-white/[0.06] text-[13px] text-white placeholder-[#71717a] focus:outline-none focus:border-white/20 transition-colors select-text"
+        />
+      </div>
+
+      <!-- Tabs Section -->
+      <div class="flex-1 flex flex-col gap-1 overflow-y-auto pt-1">
+        <div class="flex items-center justify-between px-2 mb-1">
+          <span class="text-[11px] font-medium text-[#71717a] tracking-wide">Tabs</span>
+          <button id="btn-tabs-plus" type="button" class="sidebar-icon-sm !w-6 !h-6" title="New tab" aria-label="New tab">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button id="btn-tab-new" type="button" class="sidebar-nav-item active">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
           </svg>
+          <span class="whitespace-nowrap truncate">New tab</span>
         </button>
 
-        <!-- Plus / New Tab Icon -->
-        <button
-          id="btn-plus"
-          type="button"
-          class="sidebar-btn"
-          title="New tab"
-          aria-label="New tab"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-        </button>
-
-        <!-- Active Home Icon -->
-        <button
-          id="btn-home"
-          type="button"
-          class="sidebar-btn active"
-          title="Home"
-          aria-label="Home"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 10.5L12 3l9 7.5"></path>
-            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
-          </svg>
-        </button>
-
-        <!-- Gamepad Icon (Opens All Games Modal) -->
-        <button
-          id="btn-games"
-          type="button"
-          class="sidebar-btn"
-          title="All games"
-          aria-label="All games"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <button id="btn-tab-games" type="button" class="sidebar-nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
             <rect x="2" y="6" width="20" height="12" rx="5"></rect>
             <line x1="6" y1="12" x2="10" y2="12"></line>
             <line x1="8" y1="10" x2="8" y2="14"></line>
             <circle cx="15.5" cy="11" r="1" fill="currentColor"></circle>
             <circle cx="17.5" cy="13" r="1" fill="currentColor"></circle>
           </svg>
+          <span class="whitespace-nowrap truncate">Games</span>
+        </button>
+
+        <!-- Dynamic Minecraft Tab (Shown once webcraft.html is loaded) -->
+        <button id="btn-tab-minecraft" type="button" class="sidebar-nav-item hidden">
+          <img
+            src="https://raw.githubusercontent.com/bnholybro/png/main/minecraft.png"
+            alt=""
+            class="w-4 h-4 rounded object-cover shrink-0"
+            onerror="this.style.display='none'"
+          />
+          <span class="whitespace-nowrap truncate">Minecraft</span>
         </button>
       </div>
 
-      <!-- EXPANDED VIEW (256px Full Sidebar) -->
-      <div
-        id="sidebar-expanded-view"
-        class="sidebar-view flex flex-col h-full px-2.5 py-2.5 gap-3"
-      >
-        <!-- Top Bar: Back, Forward, Collapse Toggle -->
-        <div class="flex items-center justify-between px-0.5 shrink-0">
-          <div class="flex items-center gap-1">
-            <button
-              id="btn-back"
-              type="button"
-              class="sidebar-icon-sm"
-              title="Back"
-              aria-label="Back"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-            </button>
-            <button
-              id="btn-forward"
-              type="button"
-              class="sidebar-icon-sm"
-              title="Forward"
-              aria-label="Forward"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-          <button
-            id="btn-sidebar-collapse"
-            type="button"
-            class="sidebar-icon-sm"
-            title="Collapse sidebar"
-            aria-label="Collapse sidebar"
-          >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-              <line x1="9" y1="3" x2="9" y2="21"></line>
-              <polyline points="15 10 13 12 15 14"></polyline>
-            </svg>
-          </button>
-        </div>
-
-        <!-- Search Input -->
-        <div class="relative shrink-0">
-          <svg
-            class="absolute left-3 top-1/2 -translate-y-1/2 text-[#71717a] pointer-events-none"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      <!-- Bottom Footer: Settings Button -->
+      <div class="pt-2 border-t border-white/[0.06] shrink-0">
+        <button id="btn-settings" type="button" class="sidebar-nav-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
-          <input
-            id="sidebar-search-input"
-            type="text"
-            placeholder="Search or enter address"
-            class="w-full h-9 pl-9 pr-3 rounded-[10px] bg-[#141416] border border-white/10 text-[12.5px] text-white placeholder-[#71717a] focus:outline-none focus:border-white/25 transition-colors select-text"
-          />
-        </div>
+          <span class="whitespace-nowrap truncate">Settings</span>
+        </button>
+      </div>
+    </div>
+  </aside>
 
-        <!-- Tabs Section -->
-        <div class="flex flex-col gap-1.5 flex-1 min-h-0 overflow-y-auto">
-          <div class="flex items-center justify-between px-1.5 pt-1">
-            <span class="text-[11px] font-medium text-[#71717a] tracking-wide whitespace-nowrap">Tabs</span>
-            <button
-              id="btn-tabs-plus"
-              type="button"
-              class="w-6 h-6 rounded-md flex items-center justify-center text-[#71717a] hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer"
-              title="New tab"
-              aria-label="New tab"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
+  <!-- Main Panel -->
+  <main class="relative flex-1 h-full bg-[#0a0a0a] rounded-3xl overflow-hidden flex flex-col border border-white/[0.05]">
+    <!-- Christmas Ambient Volumetric Bloom Orbs -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <div class="bloom-orb w-[460px] h-[460px] bg-red-600/35 -top-32 -left-24"></div>
+      <div class="bloom-orb w-[480px] h-[480px] bg-emerald-600/30 bottom-[-140px] right-[-80px]" style="animation-delay: -6s;"></div>
+      <div class="bloom-orb w-[360px] h-[360px] bg-amber-400/20 top-1/3 left-1/2 -translate-x-1/2" style="animation-delay: -11s;"></div>
+      <div class="bloom-orb w-[320px] h-[320px] bg-white/15 top-12 right-1/4" style="animation-delay: -15s;"></div>
+    </div>
+
+    <!-- Top Live Clock Header -->
+    <header id="main-clock-header" class="relative z-10 flex items-center justify-center pt-5 pb-3 px-6 shrink-0 page-animate">
+      <div id="clock-pill" class="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.08] backdrop-blur-md shadow-sm">
+        <span id="clock-time" class="text-[13px] font-semibold text-white tracking-tight">--:-- --</span>
+        <span class="w-1 h-1 rounded-full bg-white/30"></span>
+        <span id="clock-date" class="text-[12.5px] font-medium text-[#a1a1aa]">---, --- --</span>
+      </div>
+      <button
+        id="btn-audio-toggle"
+        type="button"
+        class="absolute right-6 top-5 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.08] text-[12px] font-medium text-[#a1a1aa] hover:text-white hover:bg-white/[0.1] transition-colors cursor-pointer"
+        title="Toggle ambient tunnel audio"
+      >
+        <span id="audio-status-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+        <span id="audio-status-label">Audio Off</span>
+      </button>
+    </header>
+
+    <!-- Games Full-Panel Page -->
+    <section id="games-page" class="hidden relative z-10 flex-1 overflow-y-auto px-6 sm:px-10 pb-16 pt-2">
+      <div class="max-w-7xl mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h1 class="text-[28px] font-bold tracking-tight text-white">Games</h1>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="relative">
+              <svg class="w-4 h-4 text-[#71717a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-            </button>
-          </div>
-
-          <button id="btn-tab-new" type="button" class="sidebar-nav-item active">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-              <path d="M3 10.5L12 3l9 7.5"></path>
-              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
-            </svg>
-            <span class="whitespace-nowrap truncate">New tab</span>
-          </button>
-
-          <button id="btn-tab-games" type="button" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-              <rect x="2" y="6" width="20" height="12" rx="5"></rect>
-              <line x1="6" y1="12" x2="10" y2="12"></line>
-              <line x1="8" y1="10" x2="8" y2="14"></line>
-              <circle cx="15.5" cy="11" r="1" fill="currentColor"></circle>
-              <circle cx="17.5" cy="13" r="1" fill="currentColor"></circle>
-            </svg>
-            <span class="whitespace-nowrap truncate">Games</span>
-          </button>
-
-          <!-- Dynamic Minecraft Tab (Shown once webcraft.html is loaded) -->
-          <button id="btn-tab-minecraft" type="button" class="sidebar-nav-item hidden">
-            <img
-              src="https://raw.githubusercontent.com/bnholybro/png/main/minecraft.png"
-              alt=""
-              class="w-4 h-4 rounded object-cover shrink-0"
-              onerror="this.style.display='none'"
-            />
-            <span class="whitespace-nowrap truncate">Minecraft</span>
-          </button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Panel -->
-    <main class="main-panel flex-1 h-full rounded-l-[24px] border-l border-white/[0.06] flex flex-col">
-      <!-- Permanent Ambient Christmas + White Volumetric Bloom Layer -->
-      <div id="rtx-bloom-layer" aria-hidden="true">
-        <div class="rtx-orb rtx-orb-1"></div>
-        <div class="rtx-orb rtx-orb-2"></div>
-        <div class="rtx-orb rtx-orb-3"></div>
-        <div class="rtx-orb rtx-orb-4"></div>
-      </div>
-
-      <!-- Top Clock Pill -->
-      <header id="main-clock-header" class="relative z-10 flex items-center justify-center pt-4 pb-2 shrink-0">
-        <div
-          id="clock-pill"
-          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#141416]/85 border border-white/[0.08] text-[12px] text-[#d4d4d8] shadow-lg backdrop-blur-md"
-        >
-          <span id="clock-time" class="font-semibold text-white">1:48 PM</span>
-          <span id="clock-date" class="text-[#71717a]">Sat, Dec 19</span>
-        </div>
-      </header>
-
-      <!-- Games Full Page View (Hidden until Games is clicked) -->
-      <section id="games-page" class="hidden relative z-10 flex-1 overflow-y-auto px-6 sm:px-10 pb-16 pt-4">
-        <div class="max-w-7xl mx-auto">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
-            <h1 class="text-[28px] font-bold tracking-tight text-white">Games</h1>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <div class="relative">
-                <input
-                  id="games-filter-input"
-                  type="text"
-                  placeholder="Filter games"
-                  class="h-9 w-56 pl-3.5 pr-8 rounded-xl bg-[#141416] border border-white/10 text-[12.5px] text-white placeholder-[#71717a] focus:outline-none focus:border-white/25 select-text"
-                />
-                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[#71717a]">/</span>
-              </div>
-              <div class="flex items-center gap-1 p-1 rounded-xl bg-[#141416] border border-white/[0.08]">
-                <button type="button" class="filter-pill active">All</button>
-                <button type="button" class="filter-pill">Favourites</button>
-                <button type="button" class="filter-pill">Recent</button>
-              </div>
+              <input
+                id="games-filter-input"
+                type="text"
+                placeholder="Filter games"
+                class="h-9 pl-9 pr-8 rounded-full bg-[#141416] border border-white/[0.08] text-[12.5px] text-white placeholder-[#71717a] focus:outline-none focus:border-white/25 transition-colors select-text"
+              />
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-[#71717a] bg-white/[0.06] px-1.5 py-0.5 rounded">/</span>
+            </div>
+            <div class="flex items-center p-0.5 rounded-full bg-[#141416] border border-white/[0.08]">
+              <button type="button" class="px-3.5 py-1 rounded-full bg-white text-black text-[12px] font-semibold cursor-pointer">All</button>
+              <button type="button" class="px-3.5 py-1 rounded-full text-[#a1a1aa] hover:text-white text-[12px] font-medium cursor-pointer transition-colors">Favourites</button>
+              <button type="button" class="px-3.5 py-1 rounded-full text-[#a1a1aa] hover:text-white text-[12px] font-medium cursor-pointer transition-colors">Recent</button>
             </div>
           </div>
-
-          <div id="games-empty-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
         </div>
-      </section>
 
-  <!-- Minecraft File Needed Full Page -->
-  <section
-    id="minecraft-file-modal"
-    class="fixed inset-0 z-50 bg-[#0a0a0a] overflow-y-auto hidden"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="minecraft-modal-title"
-  >
-    <div class="min-h-full w-full flex flex-col">
-      <!-- Top Bar -->
-      <div class="flex items-center justify-between px-6 sm:px-10 py-5 border-b border-white/[0.08] bg-[#0d0d10]">
-        <button
-          id="btn-back-from-minecraft-page"
-          type="button"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] border border-white/10 text-[13px] font-medium text-white hover:bg-white/[0.12] transition-colors cursor-pointer"
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Games</span>
-        </button>
-
-        <button
-          id="btn-close-minecraft-modal"
-          type="button"
-          class="w-9 h-9 rounded-full flex items-center justify-center text-[#a1a1aa] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-          aria-label="Close file page"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <div id="games-empty-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
+    </section>
 
-      <!-- Centered Full-Page Content -->
-      <div class="flex-1 flex items-center justify-center px-6 py-12">
-        <div class="w-full max-w-xl rounded-[28px] bg-[#111114]/95 border border-white/12 shadow-2xl p-7 sm:p-9">
-          <div class="flex items-center gap-4 mb-6">
-            <img
-              src="https://raw.githubusercontent.com/bnholybro/png/main/minecraft.png"
-              alt="Minecraft"
-              class="w-16 h-16 rounded-2xl object-cover border border-white/10 shrink-0"
-            />
+    <!-- Settings Full Page View -->
+    <section id="settings-page" class="hidden relative z-10 flex-1 overflow-y-auto px-6 sm:px-10 pb-16 pt-4">
+      <div class="max-w-4xl mx-auto space-y-8">
+        <div>
+          <h1 class="text-[28px] font-bold tracking-tight text-white">Settings</h1>
+          <p class="text-[13px] text-[#71717a] mt-1">Manage tools, launchers, and preferences</p>
+        </div>
+
+        <!-- Blob URL Launcher Section -->
+        <div class="rounded-[24px] bg-[#141416]/85 border border-white/[0.08] p-6 sm:p-7 space-y-5 backdrop-blur-md">
+          <div class="flex items-start justify-between gap-4">
             <div>
-              <h1 id="minecraft-modal-title" class="text-[22px] font-bold text-white tracking-tight">
-                File needed to launch game
-              </h1>
-              <p class="text-[13px] text-[#a1a1aa] mt-1">
-                Select a file starting with <code class="text-white bg-white/[0.08] px-1.5 py-0.5 rounded">webcraft.html</code>
+              <h2 class="text-[17px] font-semibold text-white tracking-tight">Blob URL Launcher</h2>
+              <p class="text-[12.5px] text-[#a1a1aa] mt-1">
+                Paste HTML code or upload an <code class="text-white bg-white/[0.08] px-1.5 py-0.5 rounded">.html</code> file to launch it as a <code class="text-white bg-white/[0.08] px-1.5 py-0.5 rounded">blob:</code> URL.
               </p>
             </div>
+            <input id="blob-file-input" type="file" accept=".html,text/html" class="hidden" />
+            <button
+              id="btn-blob-upload"
+              type="button"
+              class="shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] border border-white/10 text-[12.5px] font-medium text-white hover:bg-white/[0.13] transition-colors cursor-pointer"
+            >
+              Load .html file
+            </button>
           </div>
 
-          <input
-            id="webcraft-file-input"
-            type="file"
-            accept=".html,text/html"
-            class="hidden"
+          <textarea
+            id="blob-html-input"
+            rows="8"
+            placeholder="<!DOCTYPE html>&#10;<html>&#10;  <body><h1>Hello from Blob URL!</h1></body>&#10;</html>"
+            class="w-full p-4 rounded-2xl bg-[#0a0a0c] border border-white/10 text-[12.5px] font-mono text-[#e4e4e7] placeholder-[#52525b] focus:outline-none focus:border-white/25 transition-colors resize-y select-text"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="btn-blob-launch-tab"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-white text-black text-[13px] font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
+            >
+              Launch in new tab (blob:)
+            </button>
+            <button
+              id="btn-blob-copy-url"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-white/[0.07] border border-white/10 text-[#e4e4e7] text-[13px] font-medium hover:bg-white/[0.13] transition-colors cursor-pointer"
+            >
+              Generate &amp; copy URL
+            </button>
+            <button
+              id="btn-blob-clear"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-[#71717a] text-[13px] font-medium hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer ml-auto"
+            >
+              Clear
+            </button>
+          </div>
+
+          <div id="blob-url-output-wrap" class="hidden pt-3 border-t border-white/[0.06] flex items-center gap-2">
+            <span class="text-[11.5px] text-[#71717a] shrink-0">Generated URL:</span>
+            <code id="blob-url-output" class="text-[12px] text-sky-400 truncate select-text"></code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minecraft File Needed Full-UI Page -->
+    <section
+      id="minecraft-file-modal"
+      class="hidden relative z-10 flex-1 overflow-y-auto px-6 sm:px-10 pb-16 pt-4"
+      aria-labelledby="minecraft-modal-title"
+    >
+      <div class="max-w-3xl mx-auto">
+        <div class="mb-10">
+          <button
+            id="btn-back-from-minecraft-page"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.05] border border-white/[0.08] text-[13px] font-medium text-[#d4d4d8] hover:text-white hover:bg-white/[0.1] transition-colors cursor-pointer"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Back to Games</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-6 mb-10">
+          <img
+            src="https://raw.githubusercontent.com/bnholybro/png/main/minecraft.png"
+            alt="Minecraft"
+            class="w-24 h-24 rounded-3xl object-cover border border-white/10 shadow-2xl shrink-0"
+            onerror="this.onerror=null;this.src='https://github.com/bnholybro/png/blob/main/minecraft.png?raw=true';"
           />
-
-          <div class="flex flex-col gap-3">
-            <button
-              id="btn-select-webcraft-file"
-              type="button"
-              class="w-full py-3 px-4 rounded-xl bg-white text-black font-semibold text-[13.5px] hover:bg-zinc-200 transition-colors cursor-pointer"
-            >
-              Choose file (webcraft.html...)
-            </button>
-
-            <button
-              id="btn-dont-have-file"
-              type="button"
-              class="w-full py-3 px-4 rounded-xl bg-white/[0.06] border border-white/10 text-[#e4e4e7] font-medium text-[13px] hover:bg-white/[0.11] transition-colors cursor-pointer"
-            >
-              Don't have it? Fill in this form
-            </button>
+          <div>
+            <h1 id="minecraft-modal-title" class="text-[32px] font-bold text-white tracking-tight leading-tight">
+              File needed to launch game
+            </h1>
+            <p class="text-[14px] text-[#a1a1aa] mt-2 leading-relaxed">
+              Select your local HTML file starting with
+              <code class="text-white bg-white/[0.08] px-2 py-0.5 rounded-md font-mono text-[13px]">webcraft</code>
+              to start playing Minecraft right inside Lucide.
+            </p>
           </div>
+        </div>
 
-          <p id="minecraft-file-error" class="hidden mt-4 text-[12.5px] text-red-400"></p>
+        <input
+          id="webcraft-file-input"
+          type="file"
+          accept=".html,text/html"
+          class="hidden"
+        />
 
-          <!-- Access Request Form Panel (Hidden until clicked) -->
-          <div id="access-form-panel" class="hidden mt-6 pt-6 border-t border-white/[0.08] space-y-3.5">
-            <p class="text-[13px] text-[#d4d4d8] leading-relaxed">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pb-8 border-b border-white/[0.08]">
+          <button
+            id="btn-select-webcraft-file"
+            type="button"
+            class="px-6 py-3.5 rounded-2xl bg-white text-black font-semibold text-[14px] hover:bg-zinc-200 transition-all cursor-pointer shadow-lg"
+          >
+            Choose file (webcraft...)
+          </button>
+
+          <button
+            id="btn-dont-have-file"
+            type="button"
+            class="px-6 py-3.5 rounded-2xl bg-white/[0.06] border border-white/10 text-[#e4e4e7] font-medium text-[14px] hover:bg-white/[0.11] transition-all cursor-pointer"
+          >
+            Don't have it? Fill in this form
+          </button>
+        </div>
+
+        <p id="minecraft-file-error" class="hidden mt-5 text-[13px] text-red-400"></p>
+
+        <div id="access-form-panel" class="hidden pt-8 space-y-5">
+          <div class="space-y-2">
+            <h2 class="text-[18px] font-semibold text-white">Request file access</h2>
+            <p class="text-[13.5px] text-[#a1a1aa] leading-relaxed">
               Soon we will add you to the list for the file download. Go to this link to check if you have access to it:
             </p>
             <a
               href="https://drive.google.com/file/d/1mTXzr0nr7JMdKp8z3bUKAI3wJ9Z2rz9X/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
-              class="block text-[12.5px] text-sky-400 hover:text-sky-300 underline break-all"
+              class="inline-block text-[13px] text-sky-400 hover:text-sky-300 underline break-all"
             >
               https://drive.google.com/file/d/1mTXzr0nr7JMdKp8z3bUKAI3wJ9Z2rz9X/view?usp=sharing
             </a>
-
-            <form id="access-request-form" class="space-y-3">
-              <input
-                id="access-email-input"
-                type="email"
-                required
-                placeholder="Your email or username"
-                class="w-full h-10 px-3.5 rounded-xl bg-[#141416] border border-white/10 text-[13px] text-white placeholder-[#71717a] focus:outline-none focus:border-white/25 select-text"
-              />
-              <button
-                type="submit"
-                class="w-full py-2.5 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[13px] font-medium transition-colors cursor-pointer"
-              >
-                Submit access request
-              </button>
-            </form>
-            <p id="access-form-status" class="hidden text-[12.5px] text-emerald-400"></p>
           </div>
+
+          <form id="access-request-form" class="flex flex-col sm:flex-row gap-3 max-w-xl">
+            <input
+              id="access-email-input"
+              type="email"
+              required
+              placeholder="Your email or username"
+              class="flex-1 h-11 px-4 rounded-xl bg-[#141416] border border-white/10 text-[13.5px] text-white placeholder-[#71717a] focus:outline-none focus:border-white/25 select-text"
+            />
+            <button
+              type="submit"
+              class="h-11 px-5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[13.5px] font-medium transition-colors cursor-pointer shrink-0"
+            >
+              Submit
+            </button>
+          </form>
+
+          <p id="access-form-status" class="hidden text-[13px] text-emerald-400"></p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Full-Page Embedded Launcher Viewport -->
-  <section
-    id="minecraft-runner"
-    class="hidden fixed top-0 right-0 bottom-0 left-[56px] z-40 bg-black flex flex-col"
-    aria-label="Minecraft game viewport"
-  >
-    <iframe
-      id="minecraft-frame"
-      class="flex-1 w-full h-full bg-black border-0"
-      sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals"
-    ></iframe>
-  </section>
-
-        <!-- Subtle Floating Ambient Audio Toggle Pill (Bottom-Right) -->
-        <button
-          id="audio-toggle-btn"
-          type="button"
-          class="fixed bottom-4 right-4 z-30 flex items-center gap-2 px-3 py-1.5 rounded-full text-[11.5px] font-medium text-[#a1a1aa] cursor-pointer"
-          title="Toggle ambient tunnel audio"
-          aria-label="Toggle ambient audio"
-        >
-          <span id="audio-status-dot"></span>
-          <!-- Speaker On SVG -->
-          <svg
-            id="audio-icon-on"
-            class="hidden"
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <!-- Speaker Muted SVG -->
-          <svg
-            id="audio-icon-off"
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
-          </svg>
-          <span id="audio-label">Muted</span>
-        </button>
-      </main>
-    </div>
-  </div>
-
-  <!-- All Games Modal -->
-  <div
-    id="games-modal"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md opacity-0 pointer-events-none"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="games-modal-title"
-  >
+  <!-- Full-Page Embedded Minecraft Runner (fullscreen, sidebar slides on left hover) -->
+  <div id="minecraft-runner" class="hidden fixed inset-y-2 right-2 z-40 rounded-3xl overflow-hidden bg-black border border-white/[0.06]" style="left: 64px; transition: left 0.34s cubic-bezier(0.22, 1, 0.36, 1);">
+    <iframe id="minecraft-frame" class="w-full h-full border-0 bg-black" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"></iframe>
+    <!-- Black-tinted Hint Overlay shown when Minecraft launches -->
     <div
-      id="games-modal-card"
-      class="w-full max-w-2xl rounded-[24px] bg-[#111114]/95 border border-white/10 shadow-2xl p-6 transform scale-95 opacity-0"
+      id="minecraft-hint-overlay"
+      class="hidden absolute inset-0 z-50 bg-black/35 flex items-center justify-center cursor-pointer"
     >
-      <div class="flex items-center justify-between mb-5">
-        <div>
-          <h2 id="games-modal-title" class="text-[18px] font-semibold text-white tracking-tight">All games</h2>
-          <p class="text-[12.5px] text-[#71717a] mt-0.5">Select a game to launch</p>
-        </div>
-        <button
-          id="btn-close-games-modal"
-          type="button"
-          class="w-8 h-8 rounded-full flex items-center justify-center text-[#71717a] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-          aria-label="Close modal"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Games Grid (Populated via JS with Custom Inline SVG Artwork) -->
-      <div id="all-games-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
-    </div>
-  </div>
-
-  <!-- Minecraft File Needed Modal -->
-  <div
-    id="minecraft-file-modal"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md hidden"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="minecraft-modal-title"
-  >
-    <div class="w-full max-w-md rounded-[24px] bg-[#111114]/95 border border-white/12 shadow-2xl p-6">
-      <div class="flex items-start justify-between gap-4 mb-4">
-        <div class="flex items-center gap-3">
-          <img
-            src="https://raw.githubusercontent.com/bnholybro/png/main/minecraft.png"
-            alt="Minecraft"
-            class="w-12 h-12 rounded-xl object-cover border border-white/10"
-          />
-          <div>
-            <h2 id="minecraft-modal-title" class="text-[17px] font-semibold text-white tracking-tight">
-              File needed to launch game
-            </h2>
-            <p class="text-[12px] text-[#a1a1aa] mt-0.5">
-              Select a file starting with <code class="text-white bg-white/[0.08] px-1.5 py-0.5 rounded">webcraft.html</code>
-            </p>
-          </div>
-        </div>
-        <button
-          id="btn-close-minecraft-modal"
-          type="button"
-          class="w-8 h-8 rounded-full flex items-center justify-center text-[#71717a] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-          aria-label="Close file modal"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <input
-        id="webcraft-file-input"
-        type="file"
-        accept=".html,text/html"
-        class="hidden"
-      />
-
-      <div class="flex flex-col gap-2.5">
-        <button
-          id="btn-select-webcraft-file"
-          type="button"
-          class="w-full py-2.5 px-4 rounded-xl bg-white text-black font-semibold text-[13px] hover:bg-zinc-200 transition-colors cursor-pointer"
-        >
-          Choose file (webcraft.html...)
-        </button>
-
-        <button
-          id="btn-dont-have-file"
-          type="button"
-          class="w-full py-2.5 px-4 rounded-xl bg-white/[0.06] border border-white/10 text-[#e4e4e7] font-medium text-[12.5px] hover:bg-white/[0.11] transition-colors cursor-pointer"
-        >
-          Don't have it? Fill in this form
-        </button>
-      </div>
-
-      <p id="minecraft-file-error" class="hidden mt-3 text-[12px] text-red-400"></p>
-
-      <!-- Access Request Form Panel (Hidden until clicked) -->
-      <div id="access-form-panel" class="hidden mt-4 pt-4 border-t border-white/[0.08] space-y-3">
-        <p class="text-[12px] text-[#d4d4d8] leading-relaxed">
-          Soon we will add you to the list for the file download. Go to this link to check if you have access to it:
-        </p>
-        <a
-          href="https://drive.google.com/file/d/1mTXzr0nr7JMdKp8z3bUKAI3wJ9Z2rz9X/view?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="block text-[12px] text-sky-400 hover:text-sky-300 underline break-all"
-        >
-          https://drive.google.com/file/d/1mTXzr0nr7JMdKp8z3bUKAI3wJ9Z2rz9X/view?usp=sharing
-        </a>
-
-        <form id="access-request-form" class="space-y-2.5">
-          <input
-            id="access-email-input"
-            type="email"
-            required
-            placeholder="Your email or username"
-            class="w-full h-9 px-3 rounded-lg bg-[#141416] border border-white/10 text-[12.5px] text-white placeholder-[#71717a] focus:outline-none focus:border-white/25 select-text"
-          />
-          <button
-            type="submit"
-            class="w-full py-2 px-3 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[12.5px] font-medium transition-colors cursor-pointer"
-          >
-            Submit access request
-          </button>
-        </form>
-        <p id="access-form-status" class="hidden text-[12px] text-emerald-400"></p>
-      </div>
+      <p class="text-[14px] font-medium text-white/95 tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+        Move your mouse to the left side to open the sidebar
+      </p>
     </div>
   </div>
 
   <!-- Toast Notification -->
   <div
     id="toast"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[#18181b]/95 border border-white/10 text-[12.5px] font-medium text-[#f4f4f5] shadow-xl backdrop-blur-md opacity-0 translate-y-2 pointer-events-none"
-    role="status"
-    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-[#18181b]/95 border border-white/10 text-[13px] font-medium text-white shadow-2xl backdrop-blur-md opacity-0 pointer-events-none translate-y-2"
   ></div>
 
-  <!-- Hidden Audio Element for Web Audio API Tunnel Processing -->
-  <audio
-    id="ambient-audio"
-    crossorigin="anonymous"
-    loop
-    preload="auto"
-    src="https://cdn.jsdelivr.net/gh/bnholybro/mp3@main/Santa%20Claus%20Is%20Coming%20To%20Town.mp3"
-  ></audio>
-
   <script>
-    // --- 1. Live Clock Pill (Updates Every Second) ---
+    // --- 0. Initial Blob URL Launch Gate ---
+    const blobLaunchGate = document.getElementById('blob-launch-gate');
+    if (window.location.protocol === 'blob:') {
+      blobLaunchGate?.classList.add('hidden');
+    } else {
+      blobLaunchGate?.addEventListener('click', () => {
+        try {
+          const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([fullHtml], { type: 'text/html' });
+          const blobUrl = URL.createObjectURL(blob);
+          window.open(blobUrl, '_blank', 'noopener');
+        } catch (err) {
+          console.warn('Could not open blob URL:', err);
+        }
+        blobLaunchGate.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => blobLaunchGate.classList.add('hidden'), 360);
+      }, { once: true });
+    }
+
+    // --- 1. Live Clock ---
     function updateClock() {
       const timeEl = document.getElementById('clock-time');
       const dateEl = document.getElementById('clock-date');
       if (!timeEl || !dateEl) return;
-
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('en-US', {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      });
-      const dateStr = now.toLocaleDateString('en-US', {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-      });
-      timeEl.textContent = timeStr;
-      dateEl.textContent = dateStr;
+      timeEl.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      dateEl.textContent = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
     }
     updateClock();
     setInterval(updateClock, 1000);
 
-    // --- 2. Toast Notification ---
+    // --- 2. Toast Helper ---
     const toastEl = document.getElementById('toast');
     let toastTimer = null;
-
-    function showToast(message) {
-      toastEl.textContent = message;
-      toastEl.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0', 'translate-y-2');
       toastEl.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'translate-y-2');
         toastEl.classList.remove('opacity-100', 'translate-y-0');
-        toastEl.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
-      }, 2400);
+      }, 2200);
     }
 
-    // --- 3. Games Page View & Empty Cards Grid ---
+    // --- 3. Web Audio API Tunnel Reverb Engine ---
+    const MUSIC_URL = 'https://cdn.jsdelivr.net/gh/bnholybro/mp3@main/Santa%20Claus%20Is%20Coming%20To%20Town.mp3';
+    const STONE_CLICK_URL = 'https://cdn.jsdelivr.net/gh/bnholybro/mp3@main/Stone_hit6.ogg';
+
+    let audioCtx = null;
+    let tunnelInputNode = null;
+    let bgAudio = null;
+    let musicGain = null;
+    let stoneBuffer = null;
+    let audioEnabled = false;
+
+    function createTunnelImpulseBuffer(ctx, duration = 3.2, decay = 2.5) {
+      const sampleRate = ctx.sampleRate;
+      const length = sampleRate * duration;
+      const impulse = ctx.createBuffer(2, length, sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        for (let i = 0; i < length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+        }
+      }
+      return impulse;
+    }
+
+    async function ensureAudioInitialized() {
+      if (audioCtx) {
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        return;
+      }
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+
+      const lowpass = audioCtx.createBiquadFilter();
+      lowpass.type = 'lowpass';
+      lowpass.frequency.value = 1850;
+      lowpass.Q.value = 0.8;
+
+      const convolver = audioCtx.createConvolver();
+      convolver.buffer = createTunnelImpulseBuffer(audioCtx, 3.2, 2.5);
+
+      const dryGain = audioCtx.createGain();
+      dryGain.gain.value = 0.5;
+      const wetGain = audioCtx.createGain();
+      wetGain.gain.value = 0.8;
+      const masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.42;
+
+      tunnelInputNode = lowpass;
+      lowpass.connect(dryGain);
+      lowpass.connect(convolver);
+      convolver.connect(wetGain);
+      dryGain.connect(masterGain);
+      wetGain.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+
+      // Load background MP3 (very quiet)
+      bgAudio = new Audio(MUSIC_URL);
+      bgAudio.crossOrigin = 'anonymous';
+      bgAudio.loop = true;
+      bgAudio.volume = 0.08;
+      try {
+        const src = audioCtx.createMediaElementSource(bgAudio);
+        musicGain = audioCtx.createGain();
+        musicGain.gain.value = 0.08;
+        src.connect(musicGain);
+        musicGain.connect(tunnelInputNode);
+      } catch (e) {
+        bgAudio.volume = 0.06;
+      }
+
+      // Preload Stone_hit6.ogg
+      try {
+        const resp = await fetch(STONE_CLICK_URL);
+        const arr = await resp.arrayBuffer();
+        stoneBuffer = await audioCtx.decodeAudioData(arr);
+      } catch (e) {
+        console.warn('Could not decode stone click sound:', e);
+      }
+    }
+
+    function playStoneClick() {
+      if (!audioCtx || !tunnelInputNode || !stoneBuffer || audioCtx.state !== 'running') return;
+      const src = audioCtx.createBufferSource();
+      src.buffer = stoneBuffer;
+      src.playbackRate.value = 0.94 + Math.random() * 0.12;
+      const g = audioCtx.createGain();
+      g.gain.value = 0.7;
+      src.connect(g);
+      g.connect(tunnelInputNode);
+      src.start();
+    }
+
+    function playWhooshSound(opening = true) {
+      if (!audioCtx || !tunnelInputNode || audioCtx.state !== 'running') return;
+      const now = audioCtx.currentTime;
+      const dur = 0.28;
+      const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(opening ? 280 : 950, now);
+      filter.frequency.exponentialRampToValueAtTime(opening ? 980 : 260, now + dur);
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(tunnelInputNode);
+      src.start(now);
+    }
+
+    function playModalOpenSound() {
+      if (!audioCtx || !tunnelInputNode || audioCtx.state !== 'running') return;
+      const now = audioCtx.currentTime;
+      [440, 587.33].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.06);
+        g.gain.setValueAtTime(0.001, now + i * 0.06);
+        g.gain.linearRampToValueAtTime(0.08, now + i * 0.06 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.35);
+        osc.connect(g);
+        g.connect(tunnelInputNode);
+        osc.start(now + i * 0.06);
+        osc.stop(now + i * 0.06 + 0.36);
+      });
+    }
+
+    function playModalCloseSound() {
+      if (!audioCtx || !tunnelInputNode || audioCtx.state !== 'running') return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(240, now + 0.2);
+      g.gain.setValueAtTime(0.08, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.connect(g);
+      g.connect(tunnelInputNode);
+      osc.start(now);
+      osc.stop(now + 0.24);
+    }
+
+    const btnAudioToggle = document.getElementById('btn-audio-toggle');
+    const audioStatusDot = document.getElementById('audio-status-dot');
+    const audioStatusLabel = document.getElementById('audio-status-label');
+
+    function updateAudioUI() {
+      if (audioEnabled) {
+        audioStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+        audioStatusLabel.textContent = 'Tunnel On';
+      } else {
+        audioStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-500';
+        audioStatusLabel.textContent = 'Audio Off';
+      }
+    }
+
+    btnAudioToggle?.addEventListener('click', async () => {
+      try {
+        await ensureAudioInitialized();
+        audioEnabled = !audioEnabled;
+        if (audioEnabled) {
+          await bgAudio.play();
+          showToast('Tunnel audio enabled');
+        } else {
+          bgAudio.pause();
+          showToast('Tunnel audio muted');
+        }
+        updateAudioUI();
+      } catch (err) {
+        showToast('Audio playback blocked by browser');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button') || e.target.closest('input') || e.target.closest('textarea') || e.target.closest('a')) return;
+      if (audioEnabled) playStoneClick();
+    });
+
+    // --- 4. Sidebar Navigation & Views ---
+    const sidebarRail = document.getElementById('sidebar-rail');
+    const sidebarSearchInput = document.getElementById('sidebar-search-input');
     const gamesPage = document.getElementById('games-page');
+    const settingsPage = document.getElementById('settings-page');
     const gamesEmptyGrid = document.getElementById('games-empty-grid');
     const gamesFilterInput = document.getElementById('games-filter-input');
     const btnHome = document.getElementById('btn-home');
     const btnGames = document.getElementById('btn-games');
+    const btnSettings = document.getElementById('btn-settings');
+    const btnSettingsCollapsed = document.getElementById('btn-settings-collapsed');
     const btnTabNew = document.getElementById('btn-tab-new');
     const btnTabGames = document.getElementById('btn-tab-games');
     const btnTabMinecraft = document.getElementById('btn-tab-minecraft');
     const mainClockHeader = document.getElementById('main-clock-header');
 
-    function renderEmptyGameCards(count = 24) {
-      const minecraftCard = `
-        <div class="game-card-item flex flex-col gap-2" data-game-title="minecraft">
-          <button
-            id="btn-launch-minecraft"
-            type="button"
-            class="game-card-button"
-            aria-label="Launch Minecraft"
-          >
-            <div class="game-card-thumb">
-              <img
-                src="https://raw.githubusercontent.com/bnholybro/png/main/minecraft.png"
-                alt="Minecraft"
-                class="w-full h-full object-cover"
-                onerror="this.onerror=null;this.src='https://github.com/bnholybro/png/blob/main/minecraft.png?raw=true';"
-              />
-            </div>
-          </button>
-          <span class="text-[12.5px] font-medium text-white truncate">Minecraft</span>
-        </div>
-      `;
-
-      const emptyCards = Array.from({ length: Math.max(0, count - 1) })
-        .map(
-          (_, idx) => `
-            <div class="game-card-item flex flex-col gap-2" style="animation-delay: ${Math.min((idx + 1) * 24, 360)}ms;">
-              <div class="empty-game-card"></div>
-              <div class="h-3 w-2/3 rounded bg-white/[0.05]"></div>
-            </div>
-          `
-        )
-        .join('');
-
-      gamesEmptyGrid.innerHTML = minecraftCard + emptyCards;
-
-      const mcBtn = document.getElementById('btn-launch-minecraft');
-      if (mcBtn) {
-        mcBtn.addEventListener('click', openMinecraftFileModal);
-      }
-    }
-
-    // --- 3b. Minecraft File Requirement Modal & Launcher ---
     const minecraftModal = document.getElementById('minecraft-file-modal');
-    const btnCloseMinecraftModal = document.getElementById('btn-close-minecraft-modal');
     const btnBackFromMinecraftPage = document.getElementById('btn-back-from-minecraft-page');
     const webcraftFileInput = document.getElementById('webcraft-file-input');
     const btnSelectWebcraftFile = document.getElementById('btn-select-webcraft-file');
@@ -1139,561 +952,312 @@
     const accessFormStatus = document.getElementById('access-form-status');
     const minecraftRunner = document.getElementById('minecraft-runner');
     const minecraftFrame = document.getElementById('minecraft-frame');
+    const minecraftHintOverlay = document.getElementById('minecraft-hint-overlay');
+    const sidebarHoverZone = document.getElementById('sidebar-hover-zone');
     let minecraftLoaded = false;
+    let hintTimer = null;
+
+    function showMinecraftHint() {
+      if (!minecraftHintOverlay) return;
+      clearTimeout(hintTimer);
+      minecraftHintOverlay.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+      hintTimer = setTimeout(() => {
+        minecraftHintOverlay.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => minecraftHintOverlay.classList.add('hidden'), 460);
+      }, 3000);
+    }
+
+    minecraftHintOverlay?.addEventListener('click', () => {
+      clearTimeout(hintTimer);
+      minecraftHintOverlay.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => minecraftHintOverlay.classList.add('hidden'), 460);
+    });
+
+    // Slide sidebar open when hovering left edge during fullscreen Minecraft
+    sidebarHoverZone?.addEventListener('mouseenter', () => {
+      if (document.body.classList.contains('minecraft-fullscreen')) {
+        document.body.classList.add('sidebar-peek');
+      }
+    });
+
+    sidebarRail?.addEventListener('mouseleave', () => {
+      if (document.body.classList.contains('minecraft-fullscreen')) {
+        document.body.classList.remove('sidebar-peek');
+      }
+    });
 
     function syncSidebarRunnerOffset() {
-      const railWidth = sidebarRail.classList.contains('expanded') ? '256px' : '56px';
+      const railWidth = sidebarRail.classList.contains('expanded') ? '272px' : '72px';
       minecraftRunner.style.left = railWidth;
+    }
+
+    function expandSidebar(focusSearch = false) {
+      sidebarRail.classList.add('expanded');
+      syncSidebarRunnerOffset();
+      if (audioEnabled) playWhooshSound(true);
+      if (focusSearch) setTimeout(() => sidebarSearchInput.focus(), 200);
+    }
+
+    function collapseSidebar() {
+      sidebarRail.classList.remove('expanded');
+      syncSidebarRunnerOffset();
+      if (audioEnabled) playWhooshSound(false);
+    }
+
+    function triggerPageAnimation(el) {
+      if (!el) return;
+      el.classList.remove('page-animate');
+      void el.offsetWidth;
+      el.classList.add('page-animate');
     }
 
     function setActiveTab(tabName) {
       const isHome = tabName === 'home';
       const isGames = tabName === 'games';
+      const isMinecraftFile = tabName === 'minecraft-file';
       const isMinecraft = tabName === 'minecraft';
+      const isSettings = tabName === 'settings';
 
       btnHome.classList.toggle('active', isHome);
       btnTabNew.classList.toggle('active', isHome);
-
-      btnGames.classList.toggle('active', isGames);
-      btnTabGames.classList.toggle('active', isGames);
-
+      btnGames.classList.toggle('active', isGames || isMinecraftFile);
+      btnTabGames.classList.toggle('active', isGames || isMinecraftFile);
       btnTabMinecraft.classList.toggle('active', isMinecraft);
+      if (btnSettings) btnSettings.classList.toggle('active', isSettings);
+      if (btnSettingsCollapsed) btnSettingsCollapsed.classList.toggle('active', isSettings);
 
       gamesPage.classList.toggle('hidden', !isGames);
+      settingsPage.classList.toggle('hidden', !isSettings);
+      minecraftModal.classList.toggle('hidden', !isMinecraftFile);
       mainClockHeader.classList.toggle('hidden', isMinecraft);
 
+      if (isHome) {
+        triggerPageAnimation(mainClockHeader);
+      } else if (isGames) {
+        triggerPageAnimation(gamesPage);
+      } else if (isSettings) {
+        triggerPageAnimation(settingsPage);
+      } else if (isMinecraftFile) {
+        triggerPageAnimation(minecraftModal);
+      }
+
       if (isMinecraft && minecraftLoaded) {
-        syncSidebarRunnerOffset();
+        document.body.classList.add('minecraft-fullscreen');
+        document.body.classList.remove('sidebar-peek');
+        sidebarHoverZone?.classList.remove('hidden');
         minecraftRunner.classList.remove('hidden');
+        triggerPageAnimation(minecraftRunner);
       } else {
+        document.body.classList.remove('minecraft-fullscreen', 'sidebar-peek');
+        sidebarHoverZone?.classList.add('hidden');
         minecraftRunner.classList.add('hidden');
+      }
+    }
+
+    function renderEmptyGameCards(count = 24) {
+      gamesEmptyGrid.innerHTML = '';
+
+      // First card: Minecraft
+      const mcCard = document.createElement('button');
+      mcCard.type = 'button';
+      mcCard.className = 'empty-game-card group text-left';
+      mcCard.style.animationDelay = '0ms';
+      mcCard.innerHTML = `
+        <img
+          src="https://raw.githubusercontent.com/bnholybro/png/main/minecraft.png"
+          alt="Minecraft"
+          class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          onerror="this.onerror=null;this.src='https://github.com/bnholybro/png/blob/main/minecraft.png?raw=true';"
+        />
+        <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+          <span class="text-[13.5px] font-semibold text-white">Minecraft</span>
+        </div>
+      `;
+      mcCard.addEventListener('click', () => {
+        if (minecraftLoaded) {
+          setActiveTab('minecraft');
+        } else {
+          openMinecraftFileModal();
+        }
+      });
+      gamesEmptyGrid.appendChild(mcCard);
+
+      // Remaining empty rectangle cards
+      for (let i = 1; i < count; i++) {
+        const card = document.createElement('div');
+        card.className = 'empty-game-card';
+        card.style.animationDelay = `${Math.min(i * 22, 360)}ms`;
+        gamesEmptyGrid.appendChild(card);
       }
     }
 
     function openMinecraftFileModal() {
       minecraftFileError.classList.add('hidden');
       minecraftFileError.textContent = '';
-      minecraftModal.classList.remove('hidden');
-      if (typeof playModalOpenSound === 'function') playModalOpenSound();
+      setActiveTab('minecraft-file');
+      if (audioEnabled) playModalOpenSound();
     }
 
     function closeMinecraftFileModal() {
-      minecraftModal.classList.add('hidden');
-      if (typeof playModalCloseSound === 'function') playModalCloseSound();
+      setActiveTab('games');
+      if (audioEnabled) playModalCloseSound();
     }
 
-    btnCloseMinecraftModal.addEventListener('click', closeMinecraftFileModal);
-    btnBackFromMinecraftPage.addEventListener('click', closeMinecraftFileModal);
-    minecraftModal.addEventListener('click', (e) => {
-      if (e.target === minecraftModal) closeMinecraftFileModal();
+    btnHome?.addEventListener('click', () => setActiveTab('home'));
+    btnTabNew?.addEventListener('click', () => setActiveTab('home'));
+    btnGames?.addEventListener('click', () => {
+      renderEmptyGameCards(24);
+      setActiveTab('games');
+      if (audioEnabled) playModalOpenSound();
     });
+    btnTabGames?.addEventListener('click', () => {
+      renderEmptyGameCards(24);
+      setActiveTab('games');
+      if (audioEnabled) playModalOpenSound();
+    });
+    btnTabMinecraft?.addEventListener('click', () => setActiveTab('minecraft'));
+    btnSettings?.addEventListener('click', () => {
+      setActiveTab('settings');
+      if (audioEnabled) playModalOpenSound();
+    });
+    btnSettingsCollapsed?.addEventListener('click', () => {
+      setActiveTab('settings');
+      if (audioEnabled) playModalOpenSound();
+    });
+    btnBackFromMinecraftPage?.addEventListener('click', closeMinecraftFileModal);
 
-    btnSelectWebcraftFile.addEventListener('click', () => {
+    btnSelectWebcraftFile?.addEventListener('click', () => {
       webcraftFileInput.value = '';
       webcraftFileInput.click();
     });
 
-    webcraftFileInput.addEventListener('change', async () => {
+    webcraftFileInput?.addEventListener('change', async () => {
       const file = webcraftFileInput.files && webcraftFileInput.files[0];
       if (!file) return;
-
-      const lowerName = file.name.toLowerCase();
-      if (!lowerName.startsWith('webcraft.html')) {
-        minecraftFileError.textContent = `Selected "${file.name}". Please choose a file that starts with webcraft.html.`;
+      if (!file.name.toLowerCase().startsWith('webcraft')) {
+        minecraftFileError.textContent = 'Invalid file. Please select a file whose name starts with "webcraft".';
         minecraftFileError.classList.remove('hidden');
-        showToast('File must start with webcraft.html');
         return;
       }
-
       minecraftFileError.classList.add('hidden');
-      minecraftLoaded = true;
-      btnTabMinecraft.classList.remove('hidden');
-      closeMinecraftFileModal();
-      setActiveTab('minecraft');
-      showToast(`Rendering ${file.name}...`);
-
       try {
         const htmlContent = await file.text();
-        minecraftFrame.removeAttribute('src');
         minecraftFrame.srcdoc = htmlContent;
+        minecraftLoaded = true;
+        btnTabMinecraft.classList.remove('hidden');
+        setActiveTab('minecraft');
+        showMinecraftHint();
+        showToast(`Loaded ${file.name}`);
       } catch (err) {
-        const fileUrl = URL.createObjectURL(file);
-        minecraftFrame.removeAttribute('srcdoc');
-        minecraftFrame.src = fileUrl;
+        const blobUrl = URL.createObjectURL(file);
+        minecraftFrame.src = blobUrl;
+        minecraftLoaded = true;
+        btnTabMinecraft.classList.remove('hidden');
+        setActiveTab('minecraft');
+        showMinecraftHint();
+        showToast(`Loaded ${file.name}`);
       }
     });
 
-    btnDontHaveFile.addEventListener('click', () => {
+    btnDontHaveFile?.addEventListener('click', () => {
       accessFormPanel.classList.toggle('hidden');
     });
 
-    accessRequestForm.addEventListener('submit', (e) => {
+    accessRequestForm?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = document.getElementById('access-email-input').value.trim();
-      if (!email) return;
-      accessFormStatus.textContent = `Request saved for ${email}. Soon we will add you to the list for the file download.`;
+      const val = document.getElementById('access-email-input').value.trim();
+      if (!val) return;
+      accessFormStatus.textContent = `Thanks! "${val}" has been noted. Soon we will add you to the list for the file download.`;
       accessFormStatus.classList.remove('hidden');
-      showToast('Added to access request list');
+      accessRequestForm.reset();
     });
 
-    btnTabMinecraft.addEventListener('click', () => {
-      if (!minecraftLoaded) return;
-      setActiveTab('minecraft');
-    });
+    // --- 5. Blob URL Launcher (Settings) ---
+    const blobHtmlInput = document.getElementById('blob-html-input');
+    const blobFileInput = document.getElementById('blob-file-input');
+    const btnBlobUpload = document.getElementById('btn-blob-upload');
+    const btnBlobLaunchTab = document.getElementById('btn-blob-launch-tab');
+    const btnBlobCopyUrl = document.getElementById('btn-blob-copy-url');
+    const btnBlobClear = document.getElementById('btn-blob-clear');
+    const blobUrlOutputWrap = document.getElementById('blob-url-output-wrap');
+    const blobUrlOutput = document.getElementById('blob-url-output');
+    let lastBlobUrl = null;
 
-    function showHomePage() {
-      setActiveTab('home');
+    function createBlobUrlFromInput() {
+      const content = blobHtmlInput.value.trim();
+      if (!content) {
+        showToast('Paste HTML code or load a file first');
+        return null;
+      }
+      if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+      const blob = new Blob([content], { type: 'text/html' });
+      lastBlobUrl = URL.createObjectURL(blob);
+      blobUrlOutput.textContent = lastBlobUrl;
+      blobUrlOutputWrap.classList.remove('hidden');
+      return lastBlobUrl;
     }
 
-    function showGamesPage() {
-      renderEmptyGameCards(24);
-      setActiveTab('games');
-      if (typeof playModalOpenSound === 'function') playModalOpenSound();
-    }
-
-    btnGames.addEventListener('click', showGamesPage);
-    btnTabGames.addEventListener('click', showGamesPage);
-
-    // Filter pill active state switching
-    document.querySelectorAll('.filter-pill').forEach((pill) => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
-        pill.classList.add('active');
-      });
+    btnBlobUpload?.addEventListener('click', () => {
+      blobFileInput.value = '';
+      blobFileInput.click();
     });
 
-    // Keyboard shortcut '/' to focus filter input when on Games page
+    blobFileInput?.addEventListener('change', async () => {
+      const file = blobFileInput.files && blobFileInput.files[0];
+      if (!file) return;
+      try {
+        blobHtmlInput.value = await file.text();
+        showToast(`Loaded ${file.name}`);
+      } catch (err) {
+        showToast('Could not read file');
+      }
+    });
+
+    btnBlobLaunchTab?.addEventListener('click', () => {
+      const url = createBlobUrlFromInput();
+      if (!url) return;
+      window.open(url, '_blank', 'noopener');
+      showToast('Launched Blob URL in new tab');
+    });
+
+    btnBlobCopyUrl?.addEventListener('click', () => {
+      const url = createBlobUrlFromInput();
+      if (!url) return;
+      const temp = document.createElement('textarea');
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Blob URL copied to clipboard');
+    });
+
+    btnBlobClear?.addEventListener('click', () => {
+      blobHtmlInput.value = '';
+      blobUrlOutputWrap.classList.add('hidden');
+      blobUrlOutput.textContent = '';
+      if (lastBlobUrl) {
+        URL.revokeObjectURL(lastBlobUrl);
+        lastBlobUrl = null;
+      }
+      showToast('Cleared Blob URL launcher');
+    });
+
+    // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
-      if (
-        e.key === '/' &&
-        !gamesPage.classList.contains('hidden') &&
-        document.activeElement.tagName !== 'INPUT'
-      ) {
-        e.preventDefault();
-        gamesFilterInput.focus();
-      }
-      if (e.key === 'Escape' && !gamesPage.classList.contains('hidden')) {
-        showHomePage();
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        if (!gamesPage.classList.contains('hidden')) {
+          e.preventDefault();
+          gamesFilterInput?.focus();
+        }
+      } else if (e.key === 'Escape') {
+        if (!minecraftModal.classList.contains('hidden')) closeMinecraftFileModal();
+        else if (!gamesPage.classList.contains('hidden') || !settingsPage.classList.contains('hidden')) setActiveTab('home');
       }
     });
 
-    gamesFilterInput.addEventListener('keydown', () => {
-      if (typeof playKeyTickSound === 'function') playKeyTickSound();
-    });
-
-    // --- 4. Expandable / Collapsible Sidebar ---
-    const sidebarRail = document.getElementById('sidebar-rail');
-    const sidebarSearchInput = document.getElementById('sidebar-search-input');
-
-    function expandSidebar(focusSearch = false) {
-      if (!sidebarRail.classList.contains('expanded')) {
-        sidebarRail.classList.add('expanded');
-        syncSidebarRunnerOffset();
-        if (typeof playSidebarWhoosh === 'function') playSidebarWhoosh(true);
-      }
-      if (focusSearch) {
-        setTimeout(() => sidebarSearchInput.focus(), 220);
-      }
-    }
-
-    function collapseSidebar() {
-      if (sidebarRail.classList.contains('expanded')) {
-        sidebarRail.classList.remove('expanded');
-        syncSidebarRunnerOffset();
-        if (typeof playSidebarWhoosh === 'function') playSidebarWhoosh(false);
-      }
-    }
-
-    document.getElementById('btn-sidebar-expand').addEventListener('click', () => expandSidebar(false));
-    document.getElementById('btn-sidebar-collapse').addEventListener('click', collapseSidebar);
-
-    // Collapsed view actions
-    document.getElementById('btn-search').addEventListener('click', () => expandSidebar(true));
-    document.getElementById('btn-plus').addEventListener('click', () => showToast('New tab created'));
-    btnHome.addEventListener('click', showHomePage);
-
-    // Expanded view actions
-    document.getElementById('btn-back').addEventListener('click', showHomePage);
-    document.getElementById('btn-forward').addEventListener('click', () => showToast('No next page'));
-    document.getElementById('btn-tabs-plus').addEventListener('click', () => showToast('New tab created'));
-    btnTabNew.addEventListener('click', showHomePage);
-    document.getElementById('btn-signin')?.addEventListener('click', () => showToast('Sign in coming soon'));
-    document.getElementById('btn-settings')?.addEventListener('click', () => showToast('Settings coming soon'));
-
-    sidebarSearchInput.addEventListener('keydown', (e) => {
-      if (typeof playKeyTickSound === 'function') playKeyTickSound();
-      if (e.key === 'Enter' && sidebarSearchInput.value.trim()) {
-        showToast(`Navigating to ${sidebarSearchInput.value.trim()}...`);
-        sidebarSearchInput.value = '';
-      }
-    });
-
-    // --- 5. Ambient Tunnel-Reverb Web Audio API Player ---
-    const audioEl = document.getElementById('ambient-audio');
-    const audioBtn = document.getElementById('audio-toggle-btn');
-    const audioIconOn = document.getElementById('audio-icon-on');
-    const audioIconOff = document.getElementById('audio-icon-off');
-    const audioLabel = document.getElementById('audio-label');
-
-    let audioCtx = null;
-    let tunnelInputNode = null;
-    let isAudioGraphBuilt = false;
-    let userPaused = false;
-    let stoneClickBuffer = null;
-    let stoneClickLoading = false;
-    const STONE_CLICK_URL = 'https://cdn.jsdelivr.net/gh/bnholybro/mp3@main/Stone_hit6.ogg';
-
-    // Procedural stereo impulse response for a cavernous tunnel echo
-    function createTunnelImpulseBuffer(ctx, duration = 3.2, decay = 2.5) {
-      const sampleRate = ctx.sampleRate;
-      const length = Math.floor(sampleRate * duration);
-      const impulse = ctx.createBuffer(2, length, sampleRate);
-      for (let channel = 0; channel < 2; channel++) {
-        const channelData = impulse.getChannelData(channel);
-        for (let i = 0; i < length; i++) {
-          const envelope = Math.pow(1 - i / length, decay);
-          channelData[i] = (Math.random() * 2 - 1) * envelope;
-        }
-      }
-      return impulse;
-    }
-
-    function setupAudioGraph() {
-      if (isAudioGraphBuilt) return;
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-
-        audioCtx = new AudioContextClass();
-
-        // Lowpass filter for warm, distant tunnel muffling
-        const lowpass = audioCtx.createBiquadFilter();
-        lowpass.type = 'lowpass';
-        lowpass.frequency.value = 1250;
-        lowpass.Q.value = 0.7;
-
-        // Convolver reverb with procedurally generated ~3.2s stereo tunnel IR
-        const convolver = audioCtx.createConvolver();
-        convolver.buffer = createTunnelImpulseBuffer(audioCtx, 3.2, 2.5);
-
-        // Louder dry / wet mix gains for the tunnel space
-        const dryGain = audioCtx.createGain();
-        dryGain.gain.value = 0.5;
-
-        const wetGain = audioCtx.createGain();
-        wetGain.gain.value = 0.8;
-
-        // Slightly louder master gain
-        const masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.42;
-
-        // Shared tunnel bus so both the MP3 and click SFX use the exact same effect
-        tunnelInputNode = lowpass;
-
-        // Route: tunnelInputNode (lowpass) -> (dryGain + convolver->wetGain) -> masterGain -> destination
-        lowpass.connect(dryGain);
-        lowpass.connect(convolver);
-        convolver.connect(wetGain);
-        dryGain.connect(masterGain);
-        wetGain.connect(masterGain);
-        masterGain.connect(audioCtx.destination);
-
-        // Keep the background music way quieter while leaving SFX crisp
-        const musicGain = audioCtx.createGain();
-        musicGain.gain.value = 0.08;
-
-        const source = audioCtx.createMediaElementSource(audioEl);
-        source.connect(musicGain);
-        musicGain.connect(tunnelInputNode);
-
-        isAudioGraphBuilt = true;
-        loadStoneClickBuffer();
-      } catch (err) {
-        console.warn('Web Audio API setup fallback:', err);
-        audioEl.volume = 0.06;
-      }
-    }
-
-    // Fetch & decode Stone_hit6.ogg into an AudioBuffer for zero-latency tunnel playback
-    async function loadStoneClickBuffer() {
-      if (stoneClickBuffer || stoneClickLoading || !audioCtx) return;
-      stoneClickLoading = true;
-      try {
-        const res = await fetch(STONE_CLICK_URL);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const arrayBuffer = await res.arrayBuffer();
-        stoneClickBuffer = await audioCtx.decodeAudioData(arrayBuffer);
-      } catch (err) {
-        console.warn('Stone_hit6.ogg decode failed:', err);
-      } finally {
-        stoneClickLoading = false;
-      }
-    }
-
-    // Play Stone_hit6.ogg routed through the exact same tunnel reverb bus
-    function playStoneBlockClick() {
-      try {
-        setupAudioGraph();
-        if (!audioCtx || !tunnelInputNode) return;
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-
-        if (stoneClickBuffer) {
-          const source = audioCtx.createBufferSource();
-          source.buffer = stoneClickBuffer;
-          // Slight natural pitch variation per click
-          source.playbackRate.value = 0.96 + Math.random() * 0.08;
-
-          const gain = audioCtx.createGain();
-          gain.gain.value = 1.0;
-
-          source.connect(gain);
-          gain.connect(tunnelInputNode);
-          source.start(0);
-        } else {
-          // Trigger load if not ready yet and use quick fallback element
-          loadStoneClickBuffer();
-          const fallback = new Audio(STONE_CLICK_URL);
-          fallback.volume = 0.45;
-          fallback.play().catch(() => {});
-        }
-      } catch (err) {
-        console.warn('Stone click SFX error:', err);
-      }
-    }
-
-    // Smooth airy whoosh when expanding or collapsing the sidebar (through tunnel bus)
-    function playSidebarWhoosh(isOpening) {
-      try {
-        setupAudioGraph();
-        if (!audioCtx || !tunnelInputNode) return;
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const now = audioCtx.currentTime;
-        const duration = 0.28;
-        const bufferSize = Math.floor(audioCtx.sampleRate * duration);
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
-        }
-
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.Q.setValueAtTime(1.8, now);
-        filter.frequency.setValueAtTime(isOpening ? 260 : 980, now);
-        filter.frequency.exponentialRampToValueAtTime(isOpening ? 1100 : 240, now + duration);
-
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.45, now + 0.06);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(tunnelInputNode);
-
-        noise.start(now);
-        noise.stop(now + duration + 0.02);
-      } catch (err) {
-        console.warn('Sidebar whoosh SFX error:', err);
-      }
-    }
-
-    // Crisp tactile pop when clicking buttons (through tunnel bus)
-    function playButtonClickSound() {
-      try {
-        setupAudioGraph();
-        if (!audioCtx || !tunnelInputNode) return;
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(520 + Math.random() * 60, now);
-        osc.frequency.exponentialRampToValueAtTime(220, now + 0.06);
-
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.32, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
-
-        osc.connect(gain);
-        gain.connect(tunnelInputNode);
-
-        osc.start(now);
-        osc.stop(now + 0.07);
-      } catch (err) {
-        console.warn('Button click SFX error:', err);
-      }
-    }
-
-    // Subtle mechanical key tick for typing in the search bar (through tunnel bus)
-    function playKeyTickSound() {
-      try {
-        setupAudioGraph();
-        if (!audioCtx || !tunnelInputNode) return;
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(920 + Math.random() * 140, now);
-        osc.frequency.exponentialRampToValueAtTime(340, now + 0.025);
-
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
-
-        osc.connect(gain);
-        gain.connect(tunnelInputNode);
-
-        osc.start(now);
-        osc.stop(now + 0.035);
-      } catch (err) {
-        console.warn('Key tick SFX error:', err);
-      }
-    }
-
-    // Soft resonant chime when opening the All Games modal
-    function playModalOpenSound() {
-      try {
-        setupAudioGraph();
-        if (!audioCtx || !tunnelInputNode) return;
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const now = audioCtx.currentTime;
-        [392, 523.25].forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.045);
-
-          const gain = audioCtx.createGain();
-          gain.gain.setValueAtTime(0.001, now + idx * 0.045);
-          gain.gain.linearRampToValueAtTime(0.22, now + idx * 0.045 + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.28);
-
-          osc.connect(gain);
-          gain.connect(tunnelInputNode);
-
-          osc.start(now + idx * 0.045);
-          osc.stop(now + idx * 0.045 + 0.3);
-        });
-      } catch (err) {
-        console.warn('Modal open SFX error:', err);
-      }
-    }
-
-    // Soft descending tone when closing the All Games modal
-    function playModalCloseSound() {
-      try {
-        setupAudioGraph();
-        if (!audioCtx || !tunnelInputNode) return;
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(340, now);
-        osc.frequency.exponentialRampToValueAtTime(160, now + 0.14);
-
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-
-        osc.connect(gain);
-        gain.connect(tunnelInputNode);
-
-        osc.start(now);
-        osc.stop(now + 0.16);
-      } catch (err) {
-        console.warn('Modal close SFX error:', err);
-      }
-    }
-
-    async function startAmbientAudio() {
-      if (userPaused) return;
-      try {
-        setupAudioGraph();
-        if (audioCtx && audioCtx.state === 'suspended') {
-          await audioCtx.resume();
-        }
-        await audioEl.play();
-        updateAudioUI(true);
-      } catch (err) {
-        // Autoplay blocked by browser; will unlock on first user interaction
-        updateAudioUI(false);
-      }
-    }
-
-    function updateAudioUI(isPlaying) {
-      if (isPlaying) {
-        audioBtn.classList.add('playing');
-        audioIconOn.classList.remove('hidden');
-        audioIconOff.classList.add('hidden');
-        audioLabel.textContent = 'Tunnel Audio';
-      } else {
-        audioBtn.classList.remove('playing');
-        audioIconOn.classList.add('hidden');
-        audioIconOff.classList.remove('hidden');
-        audioLabel.textContent = 'Muted';
-      }
-    }
-
-    audioBtn.addEventListener('click', async (e) => {
-      e.stopPropagation();
-      playButtonClickSound();
-      try {
-        setupAudioGraph();
-        if (audioEl.paused) {
-          userPaused = false;
-          if (audioCtx && audioCtx.state === 'suspended') {
-            await audioCtx.resume();
-          }
-          await audioEl.play();
-          updateAudioUI(true);
-          showToast('Tunnel audio playing');
-        } else {
-          userPaused = true;
-          audioEl.pause();
-          updateAudioUI(false);
-          showToast('Tunnel audio muted');
-        }
-      } catch (err) {
-        console.warn('Audio toggle error:', err);
-        updateAudioUI(false);
-      }
-    });
-
-    // Play tunnel-reverbed stone block click anywhere, plus crisp button pop on interactive controls
-    document.addEventListener('click', (e) => {
-      if (e.target.closest('button')) {
-        playButtonClickSound();
-      } else {
-        playStoneBlockClick();
-      }
-    });
-
-    // Unlock autoplay smoothly on first click or keydown anywhere
-    function unlockAudioOnFirstGesture() {
-      if (!userPaused && audioEl.paused) {
-        startAmbientAudio();
-      }
-      document.removeEventListener('click', unlockAudioOnFirstGesture);
-      document.removeEventListener('keydown', unlockAudioOnFirstGesture);
-    }
-
-    document.addEventListener('click', unlockAudioOnFirstGesture);
-    document.addEventListener('keydown', unlockAudioOnFirstGesture);
-
-    // Initialize UI & Attempt Autoplay
+    // Initial render
     renderEmptyGameCards(24);
-    window.addEventListener('load', () => {
-      startAmbientAudio();
-    });
   </script>
 </body>
 </html>
